@@ -44,8 +44,8 @@ const controller = {
                 return res.status(200).json(updateT)
             }
         } catch (error) {
-            return res.status(400).json(error)
             console.log(error)
+            return res.status(400).json(error)
         }
     },
 
@@ -74,13 +74,39 @@ integrate :async (req,res)=> {
     try {
 
         const incoming = req.body; //see more at frontend/useFetch
+        const media = req.file; //img
 
+        if(process.env.PD !== 'production') {
+            console.log('Controller', {
+                "mimetype" : media?.mimetype,
+                "buffer" : media?.buffer ? '<Buffer existed>' 
+                         : '<No Buffer>',
+                "model" : incoming.model         
+            })
+        };
+        const messageContent = [
+            {
+                "type" : "text",
+                "text" : incoming.value
+            }
+        ];
+
+        if(media && media.buffer) {
+            const image64 = media?.buffer?.toString('base64');
+            messageContent.push({
+                "type" : "image_url",
+                "image_url" : {
+                    "url" : `data:${media.mimetype};base64,${image64}`
+                }
+            })
+        };
         const question = {
             "model" : incoming.model,
             "messages" : [
                 {
                     "role" : "user",
-                    "content" : incoming.value
+                    "content" : media ? messageContent
+                                      : incoming.value
                 },
             ],
             stream: true
@@ -93,7 +119,7 @@ integrate :async (req,res)=> {
                            ? new Types.ObjectId().toString()
                            : incoming.chatId;
 
-        const currentModel = question.model;
+        const currentModel = incoming.model ?? question.model;
         const data = await askAI(
             {
                 res, 
@@ -156,7 +182,7 @@ if(!res.headersSent) return res.status(500).json(error?.message || "Something we
 
 } catch (error) {
         console.log(error, 'inside catch')
-        return res.status(400).json(error ?? error.message)
+        return res.status(400).json(error)
     }
 }, //integrate function end here
 

@@ -143,6 +143,29 @@
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
+.content-container ul li .conversation-label {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.content-container ul li .conversation-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content-container ul li .conversation-model {
+  overflow: hidden;
+  color: var(--sidebar-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .content-container ul li:not(.active):hover {
   background: var(--sidebar-surface-hover);
   color: var(--sidebar-text);

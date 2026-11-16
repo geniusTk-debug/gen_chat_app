@@ -1,23 +1,28 @@
 
 import { useState } from 'react'
 import './style/transporter.css'
+import { useRef } from 'react';
 
 export default function Transpoter({ 
   requestor,
     loading,
     uploadImg,
-    src
+    preview,
+    clearImage
 }) {
   
 const [ value, setValue ] = useState('');
+const  fileInputRef = useRef(null);
 
 
-const requestHandler = (e) => {
+const requestHandler = async (e) => {
   e.preventDefault();
-  requestor(e);
+  fileInputRef.current.value = "";
+  clearImage();
   setValue('')
+  await requestor(e);
 };
-
+console.log(fileInputRef.current?.value, 'fileInputRef.current.value in transporter.jsx')
   return (
     <>
         <div className="transporter-container">
@@ -26,10 +31,11 @@ const requestHandler = (e) => {
               <input 
               type="file"
               accept="image/*"
-              className={ src ? 'src' : 'file' }
+              className={ preview ? 'src' : 'file' }
+              ref={fileInputRef}
               onChange={uploadImg}
               />
-              {src && <div className="img"><img src={src} alt="upload" /></div>}
+              {preview && <div className="img"><img src={preview} alt="upload" /></div>}
             </form>
 
           <form onSubmit={requestHandler} >

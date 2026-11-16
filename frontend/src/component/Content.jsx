@@ -7,21 +7,15 @@ import Editor from './editor';
 import New_title from './newTitle';
 export default function Content({ 
     chatHistory, 
-    viewId, 
     newTitle, 
-    setNewTitle, 
-    extended, 
-    isExtended, 
     chatId,
     fetcherById,
-    setMessages,
     editor,
     editId,
     setEditId,
     docsDel,
     model,
     setModel,
-    chatIdUpdater,
     newChatHandler,
     isNew,
     setIsNew,
@@ -57,7 +51,6 @@ return (
         chatHistory.map((t) => (
           <React.Fragment key={t._id}>
             <List_title 
-            viewId={viewId}
             chatId={chatId}
             editId={editId}
             isRename={isRename}

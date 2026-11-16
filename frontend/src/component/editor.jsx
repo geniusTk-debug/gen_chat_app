@@ -1,20 +1,12 @@
-import React from "react";
 
 export default function Editor(
     {
-      editId,
-      setEditId,
-      isEditing,
       setIsRename,
       isRename,
       editor,
       value,
-      switchHandler,
       t,
       docsDel,
-      chatId,
-      moreBtn,
-      canBtnHandler
     }
 ) {
     return (

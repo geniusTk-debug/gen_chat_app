@@ -1,4 +1,4 @@
-import { Schema, model } from "mongoose";
+import mongoose, { Schema, model } from "mongoose";
 
 const ch_Schema = new Schema({
     
@@ -7,7 +7,7 @@ const ch_Schema = new Schema({
         required : true
     },
     content : {
-        type : String,
+        type : mongoose.Schema.Types.Mixed,
         required : true
     }
 

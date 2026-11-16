@@ -18,8 +18,10 @@ export default function useFetch(url) {
     const [ moreBtn, setMoreBtn ] = useState(false);
         const [editId, setEditId] = useState(null);
         const [isRename, setIsRename] = useState(false)
-        const [ model, setModel ] = useState('openai/gpt-oss-20b')
-        const [ src, setSrc ] = useState('')
+        const [ model, setModel ] = useState(
+            ()=> localStorage.getItem('currentModel')
+        );
+        const [ preview, setPreview ] = useState('')
         const [ imgFile, setImgFile ] = useState('')
 
 
@@ -39,9 +41,7 @@ useEffect(() => {
 
         if(res.status === 200 || res.ok) {
             const data = await res.json();
-            console.log('data in useEffect should this when Refresh --', data)
                 setChatHistory(data);
-                console.log(data, 'chat history in useEffect')
                 
         }
         else {
@@ -75,7 +75,7 @@ useEffect(() => {
             if(chatId) formData.append("chatId", chatId); 
             formData.append("model", model)
             formData.append("imgFile", imgFile)
-
+            
         const res = await fetch(url,{
             method : 'POST',
                 credentials : 'include',
@@ -84,7 +84,6 @@ useEffect(() => {
         // },
                         body : formData
         });
-        console.log(res.headers.get('G-Chat-Id'), 'header in requestor')
         
         chatIdUpdater(res.headers.get('G-Chat-Id'))
 
@@ -121,8 +120,6 @@ useEffect(() => {
                         buffer = buffer.slice(1);
                         toUI += firstWordIndex
                         
-                        console.log(toUI, 'toUI in while loop')
-                        console.log(buffer, 'buffer in while loop')
                         setMessages(prev => 
                         prev.map(msg => 
                             msg.id === assistantId
@@ -131,7 +128,7 @@ useEffect(() => {
                         )
                     )
 
-                        await new Promise((resolve) => setTimeout(resolve, 10));
+                        // await new Promise((resolve) => setTimeout(resolve, 10));
                     }
                     
                 }
@@ -151,7 +148,7 @@ useEffect(() => {
     catch (error) {
         console.log('inside catch',error)
             setLoading(false);
-        throw new Error('inside catch requestor', error)
+        throw new Error('inside catch', error)
     }
 
     };
@@ -166,6 +163,7 @@ const fetcherById = useCallback(async (id) => {
             console.log(data, 'data in fetcherById')
             setMessages(data.messages)
             chatIdUpdater(data._id);
+            modelUpdater(data?.model);
         }
 },[]);
 
@@ -176,7 +174,6 @@ useEffect(() => {
 
 const editor = async (value) => {
     
-console.log(value,editId, '----- value, editId, title in editor')
     try {
         const res = await fetch(`http://localhost:3000/api/user/chat/${editId}`, {
         method : 'PATCH',
@@ -188,9 +185,8 @@ console.log(value,editId, '----- value, editId, title in editor')
     })
         if (res.ok) {
             const data = await res.json();
-            console.log(data, 'data in editor')
             
-            chatIdUpdater(data._id);
+            if(chatId === data._id) {
             setChatHistory(prev => 
                 prev.map(t => 
                     t._id === chatId
@@ -202,6 +198,7 @@ console.log(value,editId, '----- value, editId, title in editor')
             setEditId(null)
             setMoreBtn(false)
             setValue('')
+            }
     }
     } catch (error) {
         console.log(error)
@@ -260,7 +257,7 @@ const docsDel = async (_id) => {
             URL.revokeObjectURL(previewImg)
           }
           previewImg = URL.createObjectURL(file)
-          setSrc(previewImg); 
+          setPreview(previewImg); 
           setImgFile(file);
           
     }
@@ -274,6 +271,17 @@ const docsDel = async (_id) => {
             localStorage.removeItem('currentChatId')
         }
         
+    }
+
+    function modelUpdater(model) {
+        setModel(model ?? 'openai/gpt-oss-20b');
+
+        if(model) {
+            localStorage.setItem('currentModel', model)
+        } else {
+            localStorage.removeItem('currentModel');
+        }
+
     }
 
     function newChatHandler (e) {
@@ -328,7 +336,6 @@ const docsDel = async (_id) => {
         chatId,
         setChatId,
         fetcherById,
-        // singleChat,
         value,
         editor,
         editId,
@@ -341,7 +348,8 @@ const docsDel = async (_id) => {
 
         //img
         uploadImg,
-        src,
+        preview,
+        clearImage : () => setPreview(''),
 
         chatIdUpdater,
         newChatHandler,
@@ -357,7 +365,7 @@ const docsDel = async (_id) => {
         moreBtnHandler,
         moreBtn,
         setMoreBtn,
-
+     
         canBtnHandler
 
 

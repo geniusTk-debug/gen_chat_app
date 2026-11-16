@@ -1,7 +1,7 @@
 import New_title from "./newTitle"
 export default function List_title (
     {
-         chatId,
+        chatId,
         editId,
         fetcherById,
         setValue,
@@ -9,7 +9,6 @@ export default function List_title (
         newTitle,
         isNew,
         moreBtnHandler,
-        moreBtn,
         isRename,
         editor
 
@@ -26,7 +25,10 @@ export default function List_title (
               onClick={(e) => fetcherById(editId ? '' : t._id, e)}
             >
               {!isRename ? (
-                t.title
+                <span className="conversation-label">
+                  <span className="conversation-title">{t.title}</span>
+                  {t.model && <span className="conversation-model">{t.model}</span>}
+                </span>
               ) : (t._id === editId && <input
                     type="text"
                     className='rename'

@@ -22,25 +22,16 @@ export default function Layout() {
 
           
           <Content
-          viewId={genChat.viewId}
-          setViewId={genChat.setViewId}
           newTitle={genChat.newTitle}
-          setNewTitle={genChat.setNewTitle}
-          extended={genChat.extended}
-          isExtended={genChat.isExtended}
           chatId={genChat.chatId}
           setChatId={genChat.setChatId}
-          chatIdUpdater={genChat.chatIdUpdater}
           newChatHandler={genChat.newChatHandler}
           moreBtnHandler={genChat.moreBtnHandler}
           moreBtn={genChat.moreBtn}
           chatHistory={genChat.chatHistory }
           fetcherById={genChat.fetcherById}
-          setMessages={genChat.setMessages}
-          value={ genChat.value }
           setIsRename={genChat.setIsRename}
           isRename={genChat.isRename}
-          editor={genChat.editor}
           editId={genChat.editId}
           setEditId={genChat.setEditId}
           docsDel={genChat.docsDel}
@@ -50,6 +41,7 @@ export default function Layout() {
           setIsNew={genChat.setIsNew}
           setMoreBtn={genChat.setMoreBtn}
           canBtnHandler={genChat.canBtnHandler}
+          editor={genChat.editor}
           />
             
         </div> 
@@ -65,13 +57,15 @@ export default function Layout() {
           view={genChat.view}
           newTitle={genChat.newTitle}
           chatId={genChat.chatId}
+          src={genChat.src}
           />
 
           <Transpoter
           requestor={genChat.requestor}
           loading={genChat.loading}
           uploadImg={genChat.uploadImg}
-          src={genChat.src} />
+          preview={genChat.preview}
+          clearImage={genChat.clearImage} />
 
       </main>
 

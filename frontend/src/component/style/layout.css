@@ -33,15 +33,21 @@
   background: var(--sidebar-bg);
   box-shadow: 12px 0 35px rgba(3, 10, 15, 0.2);
   box-sizing: border-box;
-  transition: flex-basis 220ms ease;
+  transition: flex-basis 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .layout-container .side-bar-container.notExtend {
-  flex-basis: 280px;
+  flex-basis: 108px;
+  overflow: hidden;
+}
+
+.layout-container .side-bar-container.notExtend:hover,
+.layout-container .side-bar-container.notExtend:focus-within {
+  flex-basis: 250px;
 }
 
 .layout-container .side-bar-container.isExtend {
-  flex-basis: 300px;
+  flex-basis: 270px;
 }
 
 .layout-container main.chat-container {
