@@ -18,6 +18,8 @@
 
 .chat-room-container .chat-room {
     display: flex;
+    width: 100%;
+    min-width: 0;
     gap: 20px;
     flex-direction: column;
 }
@@ -28,6 +30,8 @@
     height: fit-content;
     min-height: 0;
     max-width: 70%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
     padding-inline: 20px;
     padding-block: 5px;
     flex-direction: column;
@@ -49,6 +53,15 @@
 
 }
 
+.chat-room-container .chat-room .user .user-uploaded{
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 10px;
+}
+
 .chat-room-container .chat-room .user .user-time{
     display: flex;
     font-size: small;
@@ -64,7 +77,8 @@
 .chat-room-container .chat-room .assistant {
     min-width: 0;
     width: 100%;
-    padding: 20px 50px 5px 10px;
+    box-sizing: border-box;
+    padding: 20px 10px 5px;
     display: flex;
     gap: 15px;
     flex-direction: column;
@@ -81,14 +95,40 @@
 }
 
 .assistant {
+    min-width: 0;
     overflow-wrap: break-word;
     line-height: 1.5;
     text-align: left;
     hyphens: auto;
 }
 
+.assistant > *,
+.user > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
 .assistant code {
   color: #CD387D;
+  overflow-wrap: anywhere;
+}
+
+.assistant pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.assistant img,
+.chat-room-container .user-img {
+    max-width: min(100%, 360px);
+    height: auto;
+    object-fit: contain;
+}
+
+.assistant table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .assistant p {
@@ -127,4 +167,27 @@
     font-weight: 700;
     color: rgb(158, 212, 48);
 
+}
+
+@media (max-width: 700px) {
+    .chat-room-container {
+        gap: 12px;
+        padding: 8px 14px;
+    }
+
+    .chat-room-container .chat-room .user {
+        max-width: 88%;
+        padding-inline: 12px;
+        font-size: 0.95rem;
+    }
+
+    .chat-room-container .chat-room .assistant {
+        padding: 18px 2px 5px;
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .chat-room-container { padding-inline: 10px; }
+    .chat-room-container .chat-room .user { max-width: 94%; }
 }

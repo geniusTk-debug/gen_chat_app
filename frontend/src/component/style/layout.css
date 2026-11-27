@@ -70,7 +70,20 @@
 @media (max-width: 700px) {
   .layout-container .side-bar-container.notExtend,
   .layout-container .side-bar-container.isExtend {
-    flex-basis: min(78vw, 280px);
+    flex-basis: 64px;
+    padding-inline: 7px;
+    transition: width 250ms ease, flex-basis 250ms ease;
+  }
+
+  .layout-container .side-bar-container.notExtend:hover,
+  .layout-container .side-bar-container.notExtend:focus-within,
+  .layout-container .side-bar-container.isExtend {
+    flex-basis: min(82vw, 280px);
+    padding-inline: 12px;
+  }
+
+  .layout-container main.chat-container {
+    min-width: 0;
   }
 }
 

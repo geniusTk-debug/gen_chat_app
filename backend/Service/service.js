@@ -14,6 +14,7 @@ try {
     },
     body : JSON.stringify(content)
     });
+
     if(!res.ok) {
         console.log(res,'res in service')
         console.log(await res.json(),'res.json() in service')
@@ -29,3 +30,4 @@ try {
         throw new Error(error);
     } 
 }                
+

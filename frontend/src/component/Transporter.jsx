@@ -8,30 +8,33 @@ export default function Transpoter({
     loading,
     uploadImg,
     preview,
-    clearImage
+    
 }) {
   
 const [ value, setValue ] = useState('');
-const  fileInputRef = useRef(null);
 
+const  fileInputRef = useRef(null);
 
 const requestHandler = async (e) => {
   e.preventDefault();
-  fileInputRef.current.value = "";
-  clearImage();
   setValue('')
-  await requestor(e);
+    fileInputRef.current.value = "";
+    await requestor(e);
 };
-console.log(fileInputRef.current?.value, 'fileInputRef.current.value in transporter.jsx')
+console.log(fileInputRef.current, 'fileInputRef.current in transporter.jsx')
+console.log(fileInputRef.current?.value.name, 'fileInputRef.current.value in transporter.jsx')
   return (
     <>
         <div className="transporter-container">
             
             <form className="form-data">
+              <label htmlFor={preview ? 'input-file-hidden' : 'input-file'} className='input-file'>
+                
+              </label>
               <input 
               type="file"
               accept="image/*"
-              className={ preview ? 'src' : 'file' }
+              id = {preview ? 'input-file-hidden' : 'input-file'}   
               ref={fileInputRef}
               onChange={uploadImg}
               />
@@ -44,7 +47,7 @@ console.log(fileInputRef.current?.value, 'fileInputRef.current.value in transpor
                 className='main-input'
                 autoComplete='off'
                 value={value}
-                name='client_input'
+                name= 'client_input'
                 onChange={(e)=>setValue(e.target.value)}
               />
               

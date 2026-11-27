@@ -9,7 +9,12 @@ const ch_Schema = new Schema({
     content : {
         type : mongoose.Schema.Types.Mixed,
         required : true
-    }
+    },
+    image : {
+        filename : String,
+        originalName : String,
+        mimetype : String
+    },
 
 }, { timestamps : true })
 

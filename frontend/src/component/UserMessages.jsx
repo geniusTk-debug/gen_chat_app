@@ -1,24 +1,22 @@
 import ReactMarkDown from 'react-markdown';
 
-export default function UserMessages({ message,src }) {
-    console.log(message, 'message in UserMessages.jsx')
-    console.log(message.content, 'message.content in UserMessages.jsx') 
-    console.log(src, 'src in UserMessages.jsx')
+export default function UserMessages({ message }) {
 
   return (
         <div className="chat-room">
             <div className='user' >
-                        {src && (
-                            <img 
-                                style={{
-                                    maxWidth: '100px',
-                                    maxheight: '100px',
-                                    borderRadius : '10px'}}
-                                src={src} alt="ref" className="user-img" />
-                        )}
+                {message.image && (
+                    <img 
+                    src={message.image}
+                    alt='uploaded media'
+                    className='user-uploaded'
+                     />
+                )}
+                    {message.content && (
                     <ReactMarkDown>
                         {message.content}
                     </ReactMarkDown>
+                    )}
                 <span className='user-time'>
                   {message.time ? message.time : 
                     new Date(message.updatedAt).toLocaleTimeString() }

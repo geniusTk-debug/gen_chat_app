@@ -21,8 +21,9 @@ export default function useFetch(url) {
         const [ model, setModel ] = useState(
             ()=> localStorage.getItem('currentModel')
         );
-        const [ preview, setPreview ] = useState('')
+        const [ preview, setPreview ] = useState(null)
         const [ imgFile, setImgFile ] = useState('')
+
 
 
 //time function
@@ -55,26 +56,30 @@ useEffect(() => {
     },[isAuthenticated])
 
     const requestor = async (e)=> {
+        const currentPreview = preview;
+        const currentImage = imgFile;
 
             setLoading(true);
-
-    try {
-
-        const value = e.target.elements.client_input.value;
-        setValue(value)
+            const signal = e.target.elements.client_input.value;
+            console.log(e, 'e in requestor')
+            
+            try {
+                console.log(signal, 'value : signal before fetch')
             setMessages(prev => [...prev,{
                 id : crypto.randomUUID(),
                 role : 'user',
-                content : value,
+                content : signal,
+                image : currentPreview,
                 time : dateTime
             }])
             const formData = new FormData();
+            setPreview(null);
 
-            formData.append("value", value)
-            formData.append("title", newTitle)
+            formData.append("value", signal);
+            formData.append("title", newTitle);
             if(chatId) formData.append("chatId", chatId); 
-            formData.append("model", model)
-            formData.append("imgFile", imgFile)
+            formData.append("model", model);
+            if(currentImage) formData.append("image", currentImage || imgFile);
             
         const res = await fetch(url,{
             method : 'POST',
@@ -108,6 +113,7 @@ useEffect(() => {
                 if (data.done) {
                     break;
                 }
+
                 buffer += decoder.decode(data.value, {
                     stream: true,
                 });
@@ -127,8 +133,7 @@ useEffect(() => {
                             : msg
                         )
                     )
-
-                        // await new Promise((resolve) => setTimeout(resolve, 10));
+                        await new Promise((resolve) => setTimeout(resolve, 9));
                     }
                     
                 }
@@ -147,10 +152,10 @@ useEffect(() => {
     } 
     catch (error) {
         console.log('inside catch',error)
-            setLoading(false);
-        throw new Error('inside catch', error)
+        console.log('inside catch. error?.message')    
+        setLoading(false);
+        throw new Error('inside catch', error?.message)
     }
-
     };
 
 const fetcherById = useCallback(async (id) => {
@@ -203,7 +208,8 @@ const editor = async (value) => {
     } catch (error) {
         console.log(error)
     }
-}
+};
+
 
 const docsDel = async (_id) => {
     console.log(_id, 'in id in docs del')
@@ -247,19 +253,16 @@ const docsDel = async (_id) => {
     }
     }
 
-    const uploadImg = (e) => {
-          const file = e.target.files[0];
-          
-          if(!file) return;
+    function uploadImg (e) {
+        if(preview) URL.revokeObjectURL(imgFile)
+        
 
-          let previewImg = null;
-          if(previewImg) {
-            URL.revokeObjectURL(previewImg)
-          }
-          previewImg = URL.createObjectURL(file)
-          setPreview(previewImg); 
-          setImgFile(file);
-          
+        const file = e.target.files[0];
+        if(!file) return;
+
+        setPreview(URL.createObjectURL(file))
+        setImgFile(file)
+
     }
 
     function chatIdUpdater(id) {
@@ -313,8 +316,6 @@ const docsDel = async (_id) => {
       
     }
 
-    
-
     return { 
         //to <ChatHistory/>
         chatHistory,
@@ -325,7 +326,8 @@ const docsDel = async (_id) => {
 
         //to <Transporter />
         requestor,
-        loading ,
+        loading,
+        
 
         //to <Content />
         newTitle,
@@ -349,7 +351,7 @@ const docsDel = async (_id) => {
         //img
         uploadImg,
         preview,
-        clearImage : () => setPreview(''),
+        setPreview,
 
         chatIdUpdater,
         newChatHandler,
@@ -367,7 +369,6 @@ const docsDel = async (_id) => {
         setMoreBtn,
      
         canBtnHandler
-
 
     }
 };

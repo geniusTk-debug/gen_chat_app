@@ -10,7 +10,6 @@ export default function Layout() {
     const url = 'http://localhost:3000/api/chat';
     const { user } = useAuthContext();
     const genChat = useFetch(url);
-    console.log(genChat.chatHistory, 'chatHistory in layout.jsx')
     
   return (
     <div className='layout-container' >
@@ -57,7 +56,7 @@ export default function Layout() {
           view={genChat.view}
           newTitle={genChat.newTitle}
           chatId={genChat.chatId}
-          src={genChat.src}
+          
           />
 
           <Transpoter
@@ -65,7 +64,7 @@ export default function Layout() {
           loading={genChat.loading}
           uploadImg={genChat.uploadImg}
           preview={genChat.preview}
-          clearImage={genChat.clearImage} />
+           />
 
       </main>
 

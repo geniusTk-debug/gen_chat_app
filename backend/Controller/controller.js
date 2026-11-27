@@ -4,8 +4,9 @@ import User from "../Model/authSchema.js";
 import createToken from "../Helper/jwt.js";
 import { timeLimit } from "../Helper/jwt.js";
 import StoreKeeper from "../Service/storeKeeper.js";
-import { uploader } from "../Service/imageUploader.js";
-import { model, Types } from "mongoose";
+import { Types } from "mongoose";
+import uploadImage from "../Helper/uploadImg.js";
+
 const controller = {
 
     chatHistory : async (req,res) => {
@@ -40,7 +41,6 @@ const controller = {
             }, { returnDocument : 'after' })
 
             if(updateT) {
-                console.log(updateT, "title updated in db")
                 return res.status(200).json(updateT)
             }
         } catch (error) {
@@ -50,7 +50,6 @@ const controller = {
     },
 
     remove : async (req, res) => {
-        console.log(req.params.id)
         try {
             const del = await Chat.findByIdAndDelete({ _id : req.params.id}, 
                 {
@@ -68,14 +67,15 @@ const controller = {
 
 
 integrate :async (req,res)=> {
+        console.log(req, 'req ffom client')
+        console.log(req?.body, 'req body from client')
         
     if (!req.body) return res.status(400).json('missing data');
-
     try {
 
         const incoming = req.body; //see more at frontend/useFetch
         const media = req.file; //img
-
+        console.log(media, 'media before fetch in controlller U&&& ')
         if(process.env.PD !== 'production') {
             console.log('Controller', {
                 "mimetype" : media?.mimetype,
@@ -84,6 +84,7 @@ integrate :async (req,res)=> {
                 "model" : incoming.model         
             })
         };
+
         const messageContent = [
             {
                 "type" : "text",
@@ -100,6 +101,7 @@ integrate :async (req,res)=> {
                 }
             })
         };
+
         const question = {
             "model" : incoming.model,
             "messages" : [
@@ -163,6 +165,7 @@ integrate :async (req,res)=> {
     }
 } //while loop end here..
 
+if(!res.headersSent) return res.status(500).json(error?.message || "Something went wrong");
 //mongo db
 const db = await StoreKeeper({
     fullResponse,
@@ -170,15 +173,16 @@ const db = await StoreKeeper({
     client_text : incoming.value,
     userId,
     chatId : new Types.ObjectId(chatId),
-    model : currentModel
+    model : currentModel,
+    image : media ? media : ''
 });
-if(db) {
+if(!db) return res.status(500).json('Failed to store chat history');
     
-    console.log(db, 'return data from mongo db')
-    res.status(200).end(); //stream end
-}
+    console.log(db, 'return uploadImage...&&&&&&&&&&')
+    return res.status(200).end(); // stream end here
+    
 
-if(!res.headersSent) return res.status(500).json(error?.message || "Something went wrong");
+
 
 } catch (error) {
         console.log(error, 'inside catch')
@@ -230,7 +234,6 @@ if(!res.headersSent) return res.status(500).json(error?.message || "Something we
     },
     
     me : async (req, res) => {
-        console.log(req.user)
         try {
             const user = {
             user : {

@@ -8,7 +8,7 @@ export default async function StoreKeeper(docs) {
     const otv = { model : docs.model, title : docs.title }
 
     const messages = [
-        { role : 'user', content : docs.client_text, updatedAt : new Date() },
+        { role : 'user', content : docs.client_text, image : docs.image, updatedAt : new Date() },
         { role : 'assistant', content : docs.fullResponse, updatedAt : new Date() }
     ]
     

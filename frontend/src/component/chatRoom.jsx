@@ -10,13 +10,12 @@ export default function Chatroom({
       loading,
           newTitle,
           chatId,
-          src
           
 }) {
   const [isNearBot, setIsNearBot] = useState(true);
   const chatRoomRef = useRef(null);
   const bottomRef = useRef(null)
-  const scrollPx = 100;
+  const scrollPx = 500;
   
   const scrollHandler = () => {
       const containerRef = chatRoomRef.current;
@@ -52,7 +51,8 @@ export default function Chatroom({
               />
             ) : (
               <UserMessages key={message.id || message._id} message={message}
-              src={src} />
+              
+              />
             ),
           )}
 
