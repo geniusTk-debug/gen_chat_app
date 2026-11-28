@@ -20,7 +20,7 @@ const storage = multer.diskStorage( {
     
 })
 
-const uploadImg = 
+const uploadImgDiskStorage = 
     multer({storage, 
     fileFilter (req, file, cb) {
        const allowed = ["image/jpeg","image/png","image/webp","image/gif"];
@@ -33,4 +33,4 @@ const uploadImg =
 });
 
 
-export default uploadImg;
+export default uploadImgDiskStorage;

@@ -5,7 +5,7 @@ import createToken from "../Helper/jwt.js";
 import { timeLimit } from "../Helper/jwt.js";
 import StoreKeeper from "../Service/storeKeeper.js";
 import { Types } from "mongoose";
-import uploadImage from "../Helper/uploadImg.js";
+import {readFile} from "fs/promises";
 
 const controller = {
 
@@ -78,7 +78,10 @@ integrate :async (req,res)=> {
         console.log(media, 'media before fetch in controlller U&&& ')
         if(process.env.PD !== 'production') {
             console.log('Controller', {
+                "originalname" : media?.originalname,
+                "filename" : media?.filename,
                 "mimetype" : media?.mimetype,
+                "path" : media?.path,
                 "buffer" : media?.buffer ? '<Buffer existed>' 
                          : '<No Buffer>',
                 "model" : incoming.model         
@@ -92,15 +95,25 @@ integrate :async (req,res)=> {
             }
         ];
 
-        if(media && media.buffer) {
-            const image64 = media?.buffer?.toString('base64');
+        if(media) {
+            const imageData =  await readFile(media.path);
+            const imageBuffer = imageData.toString('base64');
             messageContent.push({
                 "type" : "image_url",
                 "image_url" : {
-                    "url" : `data:${media.mimetype};base64,${image64}`
+                    "url" : `data:${media.mimetype};base64,${imageBuffer}`
                 }
             })
-        };
+        }
+        // if(media && media.buffer) {
+        //     const image64 = media?.buffer?.toString('base64');
+        //     messageContent.push({
+        //         "type" : "image_url",
+        //         "image_url" : {
+        //             "url" : `data:${media.mimetype};base64,${image64}`
+        //         }
+        //     })
+        // };
 
         const question = {
             "model" : incoming.model,
@@ -174,8 +187,13 @@ const db = await StoreKeeper({
     userId,
     chatId : new Types.ObjectId(chatId),
     model : currentModel,
-    image : media ? media : ''
+    image : media ? {
+        filename : media?.filename,
+        mimetype : media?.mimetype,
+        url : `/upload/${media.filename}`
+    } : undefined
 });
+
 if(!db) return res.status(500).json('Failed to store chat history');
     
     console.log(db, 'return uploadImage...&&&&&&&&&&')

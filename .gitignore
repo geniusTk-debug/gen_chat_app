@@ -14,6 +14,10 @@ frontend/.env
 frontend/dist/
 backend/dist/
 
+# Uploaded images
+
+backend/db/diskStorage/
+
 # Logs
 
 *.log

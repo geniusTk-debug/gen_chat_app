@@ -1,8 +1,8 @@
 import express from 'express';
 import controller from '../Controller/controller.js';
 import authMiddleware from '../Middleware/authMiddleware.js';
-// import uploadImg from '../Helper/uploadImg.js';
-import uploadImgMemoryStorage from '../Helper/multerMemoryStorage.js';
+import uploadImgDiskStorage from '../Helper/uploadImgDiskStorage.js';
+// import uploadImgMemoryStorage from '../Helper/multerMemoryStorage.js';
 const router = express.Router();
 
 
@@ -18,7 +18,7 @@ router.patch('/api/user/chat/:id', controller.updateTitle)
 //delete chat docs
 router.delete('/api/user/chat/:id', controller.remove)
 //store on **
-router.post('/api/chat', uploadImgMemoryStorage.single('image'), controller.integrate);
+router.post('/api/chat', uploadImgDiskStorage.single('image'), controller.integrate);
 
 
 

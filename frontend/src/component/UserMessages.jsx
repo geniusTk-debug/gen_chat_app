@@ -7,8 +7,8 @@ export default function UserMessages({ message }) {
             <div className='user' >
                 {message.image && (
                     <img 
-                    src={message.image}
-                    alt='uploaded media'
+                    src={message.image?.url ? `http://localhost:3000${message.image?.url}` : message.image}
+                    alt='uploaded-media'
                     className='user-uploaded'
                      />
                 )}

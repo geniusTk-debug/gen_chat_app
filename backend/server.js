@@ -9,6 +9,7 @@ import cors from 'cors';
 import { connect } from 'mongoose';
 import cookieParser from 'cookie-parser';
 import authMiddleware from './Middleware/authMiddleware.js';
+import path from 'path';
 
 const app = express();
 
@@ -22,10 +23,16 @@ app.use(cors(
 ))
 configDotenv();
 app.use(express.json());
+
 app.use('/api/user', authRoute);
+
 app.use(authMiddleware,router);
+
 app.use(morgan('dev'));
 
+app.use('/upload', express.static(
+    path.join(process.cwd(), 'db/diskStorage')
+))
 
 const PORT = process.env.PORT;
 

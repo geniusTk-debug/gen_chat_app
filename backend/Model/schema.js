@@ -12,8 +12,8 @@ const ch_Schema = new Schema({
     },
     image : {
         filename : String,
-        originalName : String,
-        mimetype : String
+        mimetype : String,
+        url : String,
     },
 
 }, { timestamps : true })
