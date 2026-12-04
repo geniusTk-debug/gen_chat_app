@@ -5,6 +5,7 @@ import Chatroom from "../component/chatRoom";
 import { useAuthContext } from "../Hooks/useAuthContext";
 import useFetch from "../Hooks/useFetch";
 import Transpoter from "../component/Transporter";
+import GenChatBackground from "./Gen_Chat_Back";
 
 export default function Layout() {
     const url = 'http://localhost:3000/api/chat';
@@ -13,6 +14,7 @@ export default function Layout() {
     
   return (
     <div className='layout-container' >
+        <GenChatBackground />
 
         <div className={` side-bar-container ${ genChat.extended ? "isExtend" : "notExtend" }` }>
 

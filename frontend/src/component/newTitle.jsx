@@ -1,5 +1,5 @@
 
-export default function New_title({ t, chatId, newTitle, isNew}) {
+export default function New_title({ newTitle}) {
 
     return (
     <>

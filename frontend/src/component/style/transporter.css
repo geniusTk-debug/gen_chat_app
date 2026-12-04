@@ -1,13 +1,19 @@
 .chat-container > .transporter-container {
+  position: relative;
   flex: 0 0 auto;
-  width: min(90%, 980px);
+  width: min(88%, 900px);
   min-width: 0;
-  margin: 12px auto max(12px, env(safe-area-inset-bottom));
+  margin: 12px auto max(14px, env(safe-area-inset-bottom));
+  padding: 1px;
   overflow: hidden;
-  border: 1px groove currentColor;
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(145deg, rgba(14, 13, 32, 0.96), rgba(8, 10, 24, 0.97)) padding-box,
+    linear-gradient(115deg, rgba(167, 139, 250, 0.8), rgba(103, 232, 249, 0.46), rgba(240, 171, 252, 0.62), rgba(167, 139, 250, 0.8)) border-box;
+  box-shadow: 0 12px 36px rgba(2, 2, 14, 0.38), 0 0 24px rgba(125, 92, 246, 0.13);
   box-sizing: border-box;
+  backdrop-filter: blur(22px) saturate(135%);
 }
 
 .transporter-container > form {
@@ -17,170 +23,188 @@
   width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 10px;
+  padding: 10px 12px;
   box-sizing: border-box;
-  background: rgba(10, 17, 23, 0.35);
-  backdrop-filter: blur(15px);
 }
 
 .transporter-container > form.form-data {
-  min-height: 0;
-  padding: 8px 10px;
+  min-height: 58px;
+  padding-bottom: 8px;
 }
 
-#input-file {
-  display: inline-flex;
-  
-  background: none;
-  color: transparent;
-  font-size: small;
-}
-
-::-webkit-file-upload-button.input-file{
-  color:#33292C;
-  font-weight: bold;
-  font-style: italic;
-  border: 1px solid transparent;
-  background: transparent;
-  backdrop-filter: blur(15px);
-}
-
-#input-file-hidden {
+.transporter-container input[type="file"] {
   position: absolute;
   width: 1px;
   height: 1px;
   padding: 0;
   overflow: hidden;
-  clip-path: rect(0, 0, 0, 0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
-.transporter-container .form-data .input-file{
-  
-  background: none;
-  overflow: hidden;
-  margin: 10px;
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  right: 50%;
-  cursor: pointer;
-}
 
-.transporter-container .form-data .input-file:hover{
-  .transporter-container .form-data .img {
-    opacity: 3;
-    border: 3px solid gray;
-  }
-}
-
-.transporter-container .form-data .input-file-hidden {
+.transporter-container .form-data .input-file {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  min-height: 36px;
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 6px;
-  color: white;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(196, 181, 253, 0.25);
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.1);
+  color: #e9ddff;
+  font-size: 0.84rem;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 0.85rem;
-  box-sizing: border-box;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.transporter-container .form-data .input-file:hover,
-.transporter-container .form-data .input-file-hidden:focus-visible + .input-file {
-  border-color: #39c5c8;
-  cursor: pointer;
+.transporter-container .form-data .input-file:hover {
+  transform: translateY(-1px);
+  border-color: rgba(103, 232, 249, 0.7);
+  background: rgba(103, 232, 249, 0.12);
 }
 
-.transporter-container .form-data .img {
+.transporter-container .form-data .input-file:has(+ input[type="file"]:focus-visible) {
+  outline: 2px solid rgba(103, 232, 249, 0.7);
+  outline-offset: 3px;
+}
+
+.input-file-icon {
+  color: #67e8f9;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.transporter-container .preview-list {
   display: flex;
-  flex: 0 1 auto;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  max-width: 40%;
-  max-height: 110px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 181, 253, 0.4) transparent;
+}
+
+.transporter-container .preview-list .img {
+  position: relative;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 42px;
   overflow: hidden;
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  border-radius: 9px;
+  background: rgba(7, 6, 22, 0.7);
 }
 
-.transporter-container .form-data .img img {
+.transporter-container .preview-list .img img {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 110px;
-  object-fit: contain;
-  border: 2px solid currentColor;
-  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.transporter-container > form:not(.form-data) {
+.transporter-container > form.composer-form {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 56px;
-  align-items: stretch;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid rgba(196, 181, 253, 0.14);
+  background: rgba(4, 5, 18, 0.22);
 }
 
 .transporter-container input.main-input {
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 40px;
-  padding: 7px 10px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: rgba(87, 63, 63, 0.55);
-  color: white;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  border-radius: 13px;
+  background: rgba(13, 13, 31, 0.84);
+  color: #f5f3ff;
   font: inherit;
   font-size: 16px;
   box-sizing: border-box;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.transporter-container input.main-input:hover,
+.transporter-container input.main-input::placeholder { color: rgba(203, 195, 229, 0.54); }
+
+.transporter-container input.main-input:hover { border-color: rgba(196, 181, 253, 0.32); }
+
 .transporter-container input.main-input:focus {
-  background: rgba(84, 63, 63, 0.85);
-}
-
-.transporter-container input.main-input:focus-visible {
-  border-color: #39c5c8;
-  outline: 2px solid rgba(57, 197, 200, 0.45);
-  outline-offset: 1px;
+  border-color: rgba(103, 232, 249, 0.7);
+  outline: none;
+  background: rgba(15, 15, 37, 0.96);
+  box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.1), 0 0 18px rgba(103, 232, 249, 0.12);
 }
 
 .transporter-container .send-btn {
-  width: 56px;
-  min-width: 0;
-  min-height: 40px;
-  padding: 0 6px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
-  background: linear-gradient(100deg, rgba(87, 63, 63, 0.65), transparent);
-  color: white;
-  font-size: 0.95rem;
-  font-weight: 600;
+  min-width: 76px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(196, 181, 253, 0.42);
+  border-radius: 13px;
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.74), rgba(79, 70, 229, 0.72));
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.transporter-container .send-btn:hover { border-color: #39c5c8; }
-.transporter-container .spinner-border { flex: 0 0 24px; border-color: green; }
+.transporter-container .send-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(103, 232, 249, 0.72);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.32), 0 0 12px rgba(103, 232, 249, 0.16);
+}
+
+.transporter-container .send-btn:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.transporter-container .spinner-border {
+  width: 23px;
+  height: 23px;
+  margin: 0 25px;
+  border: 3px solid rgba(196, 181, 253, 0.24);
+  border-top-color: #67e8f9;
+  border-right-color: #c4b5fd;
+  border-radius: 50%;
+  animation: transporter-spin 0.8s linear infinite;
+}
+
+@keyframes transporter-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 700px) {
   .chat-container > .transporter-container {
     width: calc(100% - 20px);
     margin: 8px 10px max(10px, env(safe-area-inset-bottom));
+    border-radius: 17px;
   }
 
-  .transporter-container > form { gap: 8px; padding: 8px; }
-  .transporter-container > form.form-data { padding: 8px; }
-  .transporter-container > form:not(.form-data) { grid-template-columns: minmax(0, 1fr) 48px; }
-  .transporter-container .send-btn { width: 48px; padding-inline: 4px; }
-  .transporter-container .form-data .img { max-width: 38%; }
+  .transporter-container > form { gap: 8px; padding: 9px; }
+  .transporter-container > form.form-data { min-height: 54px; }
+  .transporter-container .form-data .input-file { min-height: 36px; padding-inline: 9px; }
+  .transporter-container .preview-list .img { flex-basis: 48px; width: 48px; height: 38px; }
+  .transporter-container .send-btn { min-width: 66px; padding-inline: 12px; }
 }
 
-@media (max-width: 360px) {
-  .transporter-container > form { gap: 6px; padding: 6px; }
-  .transporter-container > form:not(.form-data) { grid-template-columns: minmax(0, 1fr) 44px; }
-  .transporter-container .send-btn { width: 44px; }
+@media (max-width: 380px) {
+  .transporter-container > form { gap: 6px; padding: 7px; }
+  .transporter-container .form-data .input-file { padding-inline: 8px; font-size: 0.78rem; }
+  .transporter-container > form.composer-form { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .transporter-container .send-btn { min-width: 58px; padding-inline: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transporter-container *,
+  .transporter-container *::before,
+  .transporter-container *::after { transition: none !important; animation-duration: 0.01ms !important; }
 }

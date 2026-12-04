@@ -21,8 +21,8 @@ export default function useFetch(url) {
         const [ model, setModel ] = useState(
             ()=> localStorage.getItem('currentModel')
         );
-        const [ preview, setPreview ] = useState(null)
-        const [ imgFile, setImgFile ] = useState('')
+        const [ preview, setPreview ] = useState([])
+        const [ imgFile, setImgFile ] = useState([])
 
 
 
@@ -64,22 +64,24 @@ useEffect(() => {
             console.log(e, 'e in requestor')
             
             try {
-                console.log(signal, 'value : signal before fetch')
             setMessages(prev => [...prev,{
                 id : crypto.randomUUID(),
                 role : 'user',
                 content : signal,
-                image : currentPreview,
+                images : preview ? preview : null,
                 time : dateTime
             }])
             const formData = new FormData();
-            setPreview(null);
+            setPreview([]);
 
             formData.append("value", signal);
             formData.append("title", newTitle);
             if(chatId) formData.append("chatId", chatId); 
             formData.append("model", model);
-            if(currentImage) formData.append("image", currentImage || imgFile);
+            if(currentImage.length) {
+                currentImage.forEach((image) => formData.append('images', image));
+            } 
+            
             
         const res = await fetch(url,{
             method : 'POST',
@@ -254,14 +256,18 @@ const docsDel = async (_id) => {
     }
 
     function uploadImg (e) {
-        if(preview) URL.revokeObjectURL(imgFile)
-        
 
-        const file = e.target.files[0];
-        if(!file) return;
+        if(preview) URL.revokeObjectURL(imgFile);
+        const files = Array.from(e.target.files);
 
-        setPreview(URL.createObjectURL(file))
-        setImgFile(file)
+        if(!files) return;
+        console.log(files)
+        setImgFile(files)
+
+        const previewImg = files.map(f=>(
+            URL.createObjectURL(f)
+        ));
+        setPreview(prev=> [...prev, ...previewImg]);
 
     }
 

@@ -78,7 +78,7 @@
   border: 1px solid var(--sidebar-line);
   border-radius: 10px;
   background: var(--sidebar-surface);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 30px rgba(3, 2, 16, 0.42);
   box-sizing: border-box;
 }
 

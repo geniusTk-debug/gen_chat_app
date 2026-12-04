@@ -17,10 +17,15 @@ export default function ModelSelector({ model, setModel }) {
   }
 
   const allowedModels = [
-    "openai/gpt-oss-20b",
-    "openai/gpt-oss-120b",
-    "qwen/qwen3.8-27b"
+    "gpt-oss-20b",
+    "gpt-oss-120b",
+    "qwen3.8-27b"
   ];
+
+  //openai/
+//openai/
+//qwen/
+
 
     return (
         <div className="model-selector-container">

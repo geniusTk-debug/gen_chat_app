@@ -21,31 +21,46 @@ const requestHandler = async (e) => {
     fileInputRef.current.value = "";
     await requestor(e);
 };
-console.log(fileInputRef.current, 'fileInputRef.current in transporter.jsx')
-console.log(fileInputRef.current?.value.name, 'fileInputRef.current.value in transporter.jsx')
+console.log(preview, 'preview in transporter')
   return (
     <>
         <div className="transporter-container">
             
             <form className="form-data">
-              <label htmlFor={preview ? 'input-file-hidden' : 'input-file'} className='input-file'>
-                
+              <label htmlFor="input-file" className="input-file">
+                <span className="input-file-icon" aria-hidden="true">＋</span>
+                <span>Add images</span>
               </label>
               <input 
               type="file"
+              multiple
               accept="image/*"
-              id = {preview ? 'input-file-hidden' : 'input-file'}   
+              id="input-file"
               ref={fileInputRef}
               onChange={uploadImg}
+              aria-label="Choose images to upload"
               />
-              {preview && <div className="img"><img src={preview} alt="upload" /></div>}
-            </form>
 
-          <form onSubmit={requestHandler} >
+              {preview.length > 0 && (
+                <div className="preview-list" aria-label={`${preview.length} images selected`}>
+                  {preview.map((img,i) => (
+                    <div className="img" key={i}>
+                      <img src={img} alt={`Selected upload ${i + 1}`} />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+               </form>
+
+          <form className="composer-form" onSubmit={requestHandler} >
           
               <input
                 className='main-input'
+                type="text"
                 autoComplete='off'
+                placeholder="Message Gen Chat..."
+                aria-label="Write a message"
                 value={value}
                 name= 'client_input'
                 onChange={(e)=>setValue(e.target.value)}

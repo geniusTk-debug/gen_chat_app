@@ -18,7 +18,7 @@ router.patch('/api/user/chat/:id', controller.updateTitle)
 //delete chat docs
 router.delete('/api/user/chat/:id', controller.remove)
 //store on **
-router.post('/api/chat', uploadImgDiskStorage.single('image'), controller.integrate);
+router.post('/api/chat', uploadImgDiskStorage.array('images', 5), controller.integrate);
 
 
 

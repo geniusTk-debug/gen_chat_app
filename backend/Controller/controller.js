@@ -6,6 +6,8 @@ import { timeLimit } from "../Helper/jwt.js";
 import StoreKeeper from "../Service/storeKeeper.js";
 import { Types } from "mongoose";
 import {readFile} from "fs/promises";
+import { url } from "inspector";
+import { type } from "os";
 
 const controller = {
 
@@ -74,7 +76,7 @@ integrate :async (req,res)=> {
     try {
 
         const incoming = req.body; //see more at frontend/useFetch
-        const media = req.file; //img
+        const media = req.files; //img
         console.log(media, 'media before fetch in controlller U&&& ')
         if(process.env.PD !== 'production') {
             console.log('Controller', {
@@ -88,6 +90,17 @@ integrate :async (req,res)=> {
             })
         };
 
+        // if(media) {
+        //     const imageData =  await readFile(media.path);
+        //     const imageBuffer = imageData.toString('base64');
+        //     messageContent.push({
+        //         "type" : "image_url",
+        //         "image_url" : {
+        //             "url" : `data:${media.mimetype};base64,${imageBuffer}`
+        //         }
+        //     })
+        // }
+
         const messageContent = [
             {
                 "type" : "text",
@@ -96,27 +109,29 @@ integrate :async (req,res)=> {
         ];
 
         if(media) {
-            const imageData =  await readFile(media.path);
-            const imageBuffer = imageData.toString('base64');
-            messageContent.push({
-                "type" : "image_url",
-                "image_url" : {
-                    "url" : `data:${media.mimetype};base64,${imageBuffer}`
-                }
-            })
-        }
-        // if(media && media.buffer) {
-        //     const image64 = media?.buffer?.toString('base64');
-        //     messageContent.push({
-        //         "type" : "image_url",
-        //         "image_url" : {
-        //             "url" : `data:${media.mimetype};base64,${image64}`
-        //         }
-        //     })
-        // };
+            const mediaArray = await Promise.all(
+                media.map(async (image) => {
+                    const imageBuffer = await readFile(image.path);
+
+                    const image64 = imageBuffer.toString('base64');
+                    return {
+                        "type" : "image_url",
+                        "image_url" : {
+                            "url" : `data:${image.mimetype};base64,${image64}`
+                        }
+                    }
+                })
+            )
+            
+            messageContent.push(...mediaArray)
+        };
+        
 
         const question = {
-            "model" : incoming.model,
+            "model" : incoming.model.startsWith('gpt') ?
+                       `openai/${incoming.model}` 
+                        : `qwen/${incoming.model}`
+            ,
             "messages" : [
                 {
                     "role" : "user",
@@ -134,7 +149,7 @@ integrate :async (req,res)=> {
                            ? new Types.ObjectId().toString()
                            : incoming.chatId;
 
-        const currentModel = incoming.model ?? question.model;
+        const currentModel = question.model;
         const data = await askAI(
             {
                 res, 
@@ -180,6 +195,7 @@ integrate :async (req,res)=> {
 
 if(!res.headersSent) return res.status(500).json(error?.message || "Something went wrong");
 //mongo db
+console.log('before to storeKeeper - media :-->', media)
 const db = await StoreKeeper({
     fullResponse,
     title : incoming.title,
@@ -187,11 +203,14 @@ const db = await StoreKeeper({
     userId,
     chatId : new Types.ObjectId(chatId),
     model : currentModel,
-    image : media ? {
-        filename : media?.filename,
-        mimetype : media?.mimetype,
-        url : `/upload/${media.filename}`
-    } : undefined
+    images : media ? media.map((f)=>(
+       {
+        filename : f.filename,
+        mimetype : f.mimetype,
+        url : `/upload/${f.filename}`
+       } 
+    ))  
+    : undefined 
 });
 
 if(!db) return res.status(500).json('Failed to store chat history');

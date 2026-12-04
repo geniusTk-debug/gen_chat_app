@@ -10,13 +10,21 @@
   box-sizing: border-box;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(154, 171, 183, 0.28) transparent;
+  scrollbar-color: rgba(196, 181, 253, 0.38) transparent;
 }
 
 .content-container::-webkit-scrollbar { width: 5px; }
 .content-container::-webkit-scrollbar-thumb {
   border-radius: 10px;
-  background: rgba(154, 171, 183, 0.28);
+  background: rgba(196, 181, 253, 0.38);
+}
+
+.content-container:has(.model-selector-container .ul) {
+  scrollbar-width: none;
+}
+
+.content-container:has(.model-selector-container .ul)::-webkit-scrollbar {
+  display: none;
 }
 
 .content-container section {
@@ -49,7 +57,7 @@
   padding: 10px 11px;
   border: 1px solid var(--sidebar-line);
   border-radius: 8px;
-  background: #101923;
+  background: rgba(8, 7, 25, 0.72);
   color: var(--sidebar-text);
   font: inherit;
   font-size: 0.9rem;
@@ -82,7 +90,7 @@
 
 .content-container .flex-btn .ok-btn,
 .content-container .editor button:first-child {
-  border-color: rgba(57, 197, 200, 0.35);
+  border-color: rgba(196, 181, 253, 0.42);
   background: var(--sidebar-accent-soft);
   color: var(--sidebar-accent);
 }
@@ -101,7 +109,7 @@
   width: 100%;
   min-height: 42px;
   padding: 8px 12px;
-  border: 1px solid rgba(57, 197, 200, 0.32);
+  border: 1px solid rgba(196, 181, 253, 0.38);
   border-radius: 10px;
   background: var(--sidebar-accent-soft);
   color: var(--sidebar-accent);
@@ -111,7 +119,7 @@
 
 .content-container .plus-btn:hover {
   border-color: var(--sidebar-accent);
-  background: rgba(57, 197, 200, 0.2);
+  background: rgba(167, 139, 250, 0.28);
 }
 
 .content-container ul {
@@ -175,7 +183,7 @@
 .content-container ul li.active,
 .content-container > li.active {
   width: 100%;
-  border-color: rgba(57, 197, 200, 0.19);
+  border-color: rgba(196, 181, 253, 0.28);
   background: var(--sidebar-accent-soft);
   color: var(--sidebar-text);
   text-shadow: none;
@@ -215,7 +223,7 @@
 .content-container ul li.isEdit { padding: 4px; background: var(--sidebar-surface); }
 
 .content-container ul input.rename {
-  border-color: rgba(57, 197, 200, 0.48);
+  border-color: rgba(196, 181, 253, 0.5);
   font-weight: 500;
 }
 
@@ -240,6 +248,30 @@
 .content-container ul li.active .more-btn:focus-visible { opacity: 1; }
 .content-container ul li .more-btn:hover { background: var(--sidebar-bg); color: var(--sidebar-accent); }
 .content-container ul li .more-btn svg { width: 18px; height: 18px; opacity: 1; }
+
+.layout-container .side-bar-container.notExtend:not(:hover):not(:focus-within) .content-container > ul > li {
+  justify-content: center;
+  padding-inline: 8px;
+}
+
+.layout-container .side-bar-container.notExtend:not(:hover):not(:focus-within) .content-container > ul > li:not(.active) {
+  border-color: rgba(196, 181, 253, 0.1);
+  background: rgba(31, 27, 58, 0.28);
+}
+
+.layout-container .side-bar-container.notExtend:not(:hover):not(:focus-within) .content-container > ul > li .conversation-label {
+  flex: 0 1 100%;
+  align-items: center;
+  text-align: center;
+}
+
+.layout-container .side-bar-container.notExtend:not(:hover):not(:focus-within) .content-container > ul > li .conversation-model {
+  max-width: 100%;
+}
+
+.layout-container .side-bar-container.notExtend:not(:hover):not(:focus-within) .content-container > ul > li .more-btn {
+  display: none !important;
+}
 
 .content-container ul:has(input.rename) li.active.isEdit.editing {
   margin: 0;

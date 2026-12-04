@@ -85,8 +85,8 @@ return (
       {newTitle && 
       <New_title
       newTitle={newTitle}
-      chatId={chatId}
       />}
+      
     </React.Fragment>
 
   </div>
