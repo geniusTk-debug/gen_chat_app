@@ -4,7 +4,6 @@ import './style/modelSelector.css'
 
 export default function ModelSelector({ model, setModel }) {
 
-  console.log(model, 'model in ModelSelector')
     
   const [ choosing, isChoosing ] = useState(false);
 

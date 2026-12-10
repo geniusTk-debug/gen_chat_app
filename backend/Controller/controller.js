@@ -69,15 +69,12 @@ const controller = {
 
 
 integrate :async (req,res)=> {
-        console.log(req, 'req ffom client')
-        console.log(req?.body, 'req body from client')
         
     if (!req.body) return res.status(400).json('missing data');
     try {
 
         const incoming = req.body; //see more at frontend/useFetch
         const media = req.files; //img
-        console.log(media, 'media before fetch in controlller U&&& ')
         if(process.env.PD !== 'production') {
             console.log('Controller', {
                 "originalname" : media?.originalname,
@@ -192,10 +189,8 @@ integrate :async (req,res)=> {
                 }
     }
 } //while loop end here..
-
 if(!res.headersSent) return res.status(500).json(error?.message || "Something went wrong");
 //mongo db
-console.log('before to storeKeeper - media :-->', media)
 const db = await StoreKeeper({
     fullResponse,
     title : incoming.title,
@@ -223,6 +218,7 @@ if(!db) return res.status(500).json('Failed to store chat history');
 
 } catch (error) {
         console.log(error, 'inside catch')
+        console.log(error?.message, 'inside catch main controller')
         return res.status(400).json(error)
     }
 }, //integrate function end here

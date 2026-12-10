@@ -91,13 +91,33 @@
 
 .transporter-container .preview-list .img {
   position: relative;
-  flex: 0 0 54px;
-  width: 54px;
-  height: 42px;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 60px;
   overflow: hidden;
   border: 1px solid rgba(196, 181, 253, 0.35);
   border-radius: 9px;
   background: rgba(7, 6, 22, 0.7);
+}
+
+.transporter-container .preview-list .img-options{
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  background: black;
+  backdrop-filter: blur(40px);
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0.6;
 }
 
 .transporter-container .preview-list .img img {
@@ -105,6 +125,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.transporter-container .preview-list .img-options span{
+
+  display: flex;
+  width: 50%;
+  height: 50%;
+  border: 1px solid rgba(196, 181, 253, 0.42);
+  background: rgb(58, 57, 57);
+  backdrop-filter: blur(25px);
+  border-radius: 8px;
+  object-fit: cover;
+  cursor: pointer;
 }
 
 .transporter-container > form.composer-form {
@@ -192,9 +225,11 @@
   .transporter-container > form { gap: 8px; padding: 9px; }
   .transporter-container > form.form-data { min-height: 54px; }
   .transporter-container .form-data .input-file { min-height: 36px; padding-inline: 9px; }
-  .transporter-container .preview-list .img { flex-basis: 48px; width: 48px; height: 38px; }
+  .transporter-container .preview-list .img { flex-basis: 68px; width: 68px; height: 54px; }
   .transporter-container .send-btn { min-width: 66px; padding-inline: 12px; }
 }
+
+
 
 @media (max-width: 380px) {
   .transporter-container > form { gap: 6px; padding: 7px; }

@@ -15,7 +15,7 @@ export default function Chatroom({
   const [isNearBot, setIsNearBot] = useState(true);
   const chatRoomRef = useRef(null);
   const bottomRef = useRef(null)
-  const scrollPx = 500;
+  const scrollPx = 200;
   
   const scrollHandler = () => {
       const containerRef = chatRoomRef.current;

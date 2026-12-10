@@ -21,10 +21,8 @@ export default function useFetch(url) {
         const [ model, setModel ] = useState(
             ()=> localStorage.getItem('currentModel')
         );
-        const [ preview, setPreview ] = useState([])
-        const [ imgFile, setImgFile ] = useState([])
-
-
+        const [image, setImage] = useState([]);
+        const [ reselectId, setReselectId ] = useState(null);
 
 //time function
 const time = new Date();
@@ -33,6 +31,8 @@ const dateTime = time.toLocaleTimeString([], {
     minute : '2-digit',
     
 })
+
+
 
 useEffect(() => {
     
@@ -56,30 +56,32 @@ useEffect(() => {
     },[isAuthenticated])
 
     const requestor = async (e)=> {
-        const currentPreview = preview;
-        const currentImage = imgFile;
-
+    
             setLoading(true);
             const signal = e.target.elements.client_input.value;
-            console.log(e, 'e in requestor')
             
             try {
             setMessages(prev => [...prev,{
                 id : crypto.randomUUID(),
                 role : 'user',
                 content : signal,
-                images : preview ? preview : null,
+                images : image || null,
                 time : dateTime
             }])
+
             const formData = new FormData();
-            setPreview([]);
+
+            setImage([])
 
             formData.append("value", signal);
             formData.append("title", newTitle);
+
             if(chatId) formData.append("chatId", chatId); 
+
             formData.append("model", model);
-            if(currentImage.length) {
-                currentImage.forEach((image) => formData.append('images', image));
+
+            if(image.length) {
+                image.forEach((img) => formData.append('images', img.file));
             } 
             
             
@@ -91,7 +93,9 @@ useEffect(() => {
         // },
                         body : formData
         });
-        
+        if(res.status === '400') {
+            console.log(res, 'status 400 inside res')
+        }
         chatIdUpdater(res.headers.get('G-Chat-Id'))
 
         if(res.status === 200 || res.ok) {
@@ -161,13 +165,11 @@ useEffect(() => {
     };
 
 const fetcherById = useCallback(async (id) => {
-    console.log(id, 'id in fetcher by Id')
     if(!id) return;
     const res = await fetch(`http://localhost:3000/api/chat/${id}`,
         { credentials : 'include'})
         if(res.ok) {
             const data = await res.json();
-            console.log(data, 'data in fetcherById')
             setMessages(data.messages)
             chatIdUpdater(data._id);
             modelUpdater(data?.model);
@@ -214,8 +216,6 @@ const editor = async (value) => {
 
 
 const docsDel = async (_id) => {
-    console.log(_id, 'in id in docs del')
-    console.log(chatId, 'chatId in docsDel')
     if (chatId === _id) {
     try {
         const del = await fetch(`http://localhost:3000/api/user/chat/${_id}`,{
@@ -257,19 +257,52 @@ const docsDel = async (_id) => {
 
     function uploadImg (e) {
 
-        if(preview) URL.revokeObjectURL(imgFile);
         const files = Array.from(e.target.files);
-
         if(!files) return;
-        console.log(files)
-        setImgFile(files)
+        const incomingImg = files.map(file=> ({
+            id : crypto.randomUUID(),
+            file,
+            url : URL.createObjectURL(file)
+        }))
 
-        const previewImg = files.map(f=>(
-            URL.createObjectURL(f)
-        ));
-        setPreview(prev=> [...prev, ...previewImg]);
+        setImage(prev=> [...prev, ...incomingImg])
+    };
+    
+    function previewRemover(id) {
+        setImage(prev => {
+            const targetImage = prev.find(img=> img.id === id)
 
-    }
+            if(!targetImage) return;
+
+            URL.revokeObjectURL(targetImage.url)
+
+            return prev.filter(img => img.id !== id )
+        })
+    };
+    
+    function reselectHandler(e) {
+        const newFile = e.target.files[0];
+        if(!newFile) return;
+
+
+        const oldImage = image.find(img => img.id === reselectId );
+        if(!oldImage) return;
+
+        const updatedPreview = URL.createObjectURL(newFile);
+        URL.revokeObjectURL(oldImage.url)
+
+        setImage(prev=> prev.map(img=> {
+           return img.id === reselectId
+                               ? {
+                                ...img,
+                                file : newFile,
+                                url : updatedPreview
+                               } : img
+        }))
+
+        setReselectId(null);
+        e.target.value = '';
+    };
 
     function chatIdUpdater(id) {
         setChatId(id ?? null);
@@ -304,7 +337,6 @@ const docsDel = async (_id) => {
     }
 
     function moreBtnHandler (id,e) {
-        console.log(moreBtn, 'more btn at click')
         e.preventDefault()
         if(!moreBtn) {
             setMoreBtn(true);
@@ -333,6 +365,8 @@ const docsDel = async (_id) => {
         //to <Transporter />
         requestor,
         loading,
+        previewRemover,
+        reselectHandler,
         
 
         //to <Content />
@@ -356,8 +390,9 @@ const docsDel = async (_id) => {
 
         //img
         uploadImg,
-        preview,
-        setPreview,
+        image,
+        setImage,
+        setReselectId,
 
         chatIdUpdater,
         newChatHandler,

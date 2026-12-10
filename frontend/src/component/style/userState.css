@@ -80,6 +80,7 @@
   background: var(--sidebar-surface);
   box-shadow: 0 14px 30px rgba(3, 2, 16, 0.42);
   box-sizing: border-box;
+  backdrop-filter: blur(25px);
 }
 
 .user-state-container ul li button {

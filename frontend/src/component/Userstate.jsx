@@ -4,7 +4,6 @@ import './style/userState.css'
 
 export default function Userstate({ user }) {
   const authenticator = useAuth()
-  console.log('user in UserState Com', user.username, user.user?.username)
   const items = [
     'Edit profile',
     'Logout',

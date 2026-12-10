@@ -65,7 +65,10 @@ export default function Layout() {
           requestor={genChat.requestor}
           loading={genChat.loading}
           uploadImg={genChat.uploadImg}
-          preview={genChat.preview}
+          image={genChat.image}
+          previewRemover={genChat.previewRemover}
+          reselectHandler={genChat.reselectHandler}
+          setReselectId={genChat.setReselectId}
            />
 
       </main>

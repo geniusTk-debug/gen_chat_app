@@ -1,20 +1,24 @@
 import ReactMarkDown from 'react-markdown';
-
 export default function UserMessages({ message }) {
-console.log(message, 'inside user message');
-console.log(message.images, 'inside user message - images');
-const imagesUrl = Array.isArray(message.images) ? message.images : [];
+
   return (
         <div className="chat-room">
-            <div className='user' >
-                {imagesUrl.length > 0 && (
+            <div className={`user${message.images.length ? ' has-images' : ''}`}>
+                {message.images.length > 0 && (
                   <div className="user-images">
-                 {imagesUrl.map((img,i)=> {
+                 {message.images.map((img,i)=> {
+                  const rawUrl = Array.isArray(img.url)
+                                   ? img.url[0] 
+                                   : img.url
+                  const imgUrl = rawUrl.startsWith('/upload')
+                                 ? import.meta.env.VITE_GEN_CHAT_BASE+rawUrl
+                                 : rawUrl                                     
+
                     return (
                        <img 
                         className='user-uploaded'
-                        src={img.url ? `http://localhost:3000${img.url}` : img}
-                        alt={`user-uploaded${img._id}`}
+                        src={imgUrl}
+                        alt={`User upload ${i + 1}`}
                         key={i}
                      />
                     )

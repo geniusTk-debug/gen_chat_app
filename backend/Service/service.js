@@ -16,9 +16,11 @@ try {
     });
 
     if(!res.ok) {
-        console.log(res,'res in service')
-        console.log(await res.json(),'res.json() in service')
-        throw new Error('AI request failed');
+        const errorText = await res.json();
+        console.log(errorText,'errorText in service before throw')
+        throw new Error(errorText)
+        // console.log(res?.error,'res in service')
+        // throw new Error(await res.json());
         // const errorText = await res.text();
         // console.log('askAI errorText',errorText);
         // throw new Error(errorText || 'AI request failed');
@@ -26,6 +28,7 @@ try {
     return res;
 
 } catch (error) {
+        console.log(error, 'error in service catch')
         console.log("inside catch",error,error?.message);
         throw new Error(error);
     } 

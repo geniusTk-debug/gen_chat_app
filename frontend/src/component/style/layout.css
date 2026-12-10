@@ -59,7 +59,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: rgba(5, 5, 18, 0.3);
+  background: rgba(5, 5, 18, 0.16);
   backdrop-filter: blur(3px);
   box-sizing: border-box;
 }

@@ -26,7 +26,6 @@ export const AuthContextProvider = ({ children }) => {
 
             const id = localStorage.getItem('currentChatId')
             if(!id) return;
-            console.log('id in context api', id)
             setRefreshedId(id)
 
         } else {

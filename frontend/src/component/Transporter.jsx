@@ -7,13 +7,24 @@ export default function Transpoter({
   requestor,
     loading,
     uploadImg,
-    preview,
+    image,
+    previewRemover,
+    reselectHandler,
+    setReselectId
     
 }) {
   
 const [ value, setValue ] = useState('');
 
+
+const reselectFileInputRef = useRef(null);
 const  fileInputRef = useRef(null);
+
+const reselectImageHandler = (id) => {
+   setReselectId(id);
+   reselectFileInputRef.current.value = '';
+   reselectFileInputRef.current.click();
+}
 
 const requestHandler = async (e) => {
   e.preventDefault();
@@ -21,7 +32,8 @@ const requestHandler = async (e) => {
     fileInputRef.current.value = "";
     await requestor(e);
 };
-console.log(preview, 'preview in transporter')
+
+
   return (
     <>
         <div className="transporter-container">
@@ -41,11 +53,32 @@ console.log(preview, 'preview in transporter')
               aria-label="Choose images to upload"
               />
 
-              {preview.length > 0 && (
-                <div className="preview-list" aria-label={`${preview.length} images selected`}>
-                  {preview.map((img,i) => (
-                    <div className="img" key={i}>
-                      <img src={img} alt={`Selected upload ${i + 1}`} />
+              {image.length > 0 && (
+                <div className="preview-list" aria-label={`${image.length} images selected`}>
+                  {/* hidden input for accessibility */}
+                  <input 
+                  type="file" 
+                  className="hidden-input"
+                  ref={reselectFileInputRef}
+                  onChange={reselectHandler}
+                  accept='image/*'
+                  hidden
+                   />
+                  {image.map((img) => (
+                    <div className="img" key={img.id}>
+                      <img src={img.url} alt={`Selected upload ${img.id + 1}`} />
+                      <div className="img-options">
+                        <span 
+                        className="reselect-icon" 
+                        aria-hidden='true' 
+                        aria-label='input-file'
+                        onChange={reselectHandler}
+                        onClick={()=>reselectImageHandler(img.id)}>&#8635;</span>
+                        <span 
+                        className='remove-icon' 
+                        aria-hidden='true'
+                        onClick={()=>previewRemover(img.id)} >&times;</span>
+                      </div>
                     </div>
                   ))}
                 </div>

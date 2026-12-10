@@ -15,7 +15,6 @@ export default function List_title (
     }
 ) {
 
-  console.log('chat Id at list title', chatId)
 
     return(
         <ul key={t._id}>

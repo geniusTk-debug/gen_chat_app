@@ -30,7 +30,6 @@ export default function Content({
 
     const [value, setValue] = useState('')
   const [editing, isEditing] = useState(null);
-  console.log(chatHistory, 'chatHistory in Content.jsx')
 
 return (
 
