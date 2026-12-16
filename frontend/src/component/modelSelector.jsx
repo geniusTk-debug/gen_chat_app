@@ -21,11 +21,6 @@ export default function ModelSelector({ model, setModel }) {
     "qwen3.8-27b"
   ];
 
-  //openai/
-//openai/
-//qwen/
-
-
     return (
         <div className="model-selector-container">
         

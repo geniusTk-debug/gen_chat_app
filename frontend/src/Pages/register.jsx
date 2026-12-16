@@ -6,7 +6,7 @@ import Spinning from '../spinning';
 export default function Register() {
     const authenticator = useAuth();
   return (
-    <div className="container">
+    <div className="auth-page">
         <div className="form-container">
             <div className="title-container register-title">
                 <span className='title'>

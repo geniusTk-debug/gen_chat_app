@@ -9,7 +9,7 @@ export default function Login() {
     const authenticator = useAuth();
 
   return (
-    <div className="container">
+    <div className="auth-page">
         <div className="form-container">
             <div className="title-container">
                 <span className='title'>

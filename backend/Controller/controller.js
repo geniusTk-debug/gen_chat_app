@@ -4,10 +4,13 @@ import User from "../Model/authSchema.js";
 import createToken from "../Helper/jwt.js";
 import { timeLimit } from "../Helper/jwt.js";
 import StoreKeeper from "../Service/storeKeeper.js";
-import { Types } from "mongoose";
+import { set, Types } from "mongoose";
 import {readFile} from "fs/promises";
+
 import { url } from "inspector";
 import { type } from "os";
+import path from 'path';
+import { unlink } from "node:fs/promises";
 
 const controller = {
 
@@ -53,17 +56,46 @@ const controller = {
 
     remove : async (req, res) => {
         try {
-            const del = await Chat.findByIdAndDelete({ _id : req.params.id}, 
-                {
-                    returnDocument : 'after'
-                }
-            )
-            if(del) {
-                return res.status(200).json('Successfully deleted chat docs')
-            }
+    const _id = req.params.id;
+    const existed = await Chat.findById(_id);
+        if(!existed) return res.status(404).json('Chat doesn"t found');
+
+    const targetFiles = [...new Set(
+        existed.messages.flatMap((message)=> 
+                            (message.images ?? [])).map((img)=>
+                            img.filename).filter(Boolean)
+    )]
+
+        console.log(targetFiles, 'targetFile inside remove')
+    const operationPath = path.resolve(process.cwd(),'db/diskStorage')
+    
+    const deletedChat = await Chat.findByIdAndDelete(_id);
+    if(!deletedChat) return res.status(500).json('Something went wrong. Delete chat failed')
+    
+    const result = await Promise.allSettled(
+                   targetFiles.map((img) => {
+                    return unlink(path.join(
+                        operationPath, path.basename(img)
+                    ))
+                   })
+    )
+
+    const failed = result.filter(img => img.status === 'rejected')
+
+    const success = result.filter(img => img.status === 'fulfilled')
+
+    return res.status(200).json({
+        msg : 'Files deleted',
+        failed : failed.length+'failed',
+        success : success.length+'success'
+    })
+        
         } catch (error) {
-            return res.status(400).json(error)
             console.log(error)
+            return res.status(504).json({
+                msg : 'unknown error occurred',
+                error : error.message
+            })
         }
     },
 
@@ -127,7 +159,9 @@ integrate :async (req,res)=> {
         const question = {
             "model" : incoming.model.startsWith('gpt') ?
                        `openai/${incoming.model}` 
-                        : `qwen/${incoming.model}`
+                       : incoming.model.startsWith('qwen') 
+                        ? `qwen/${incoming.model}`
+                        : incoming.model
             ,
             "messages" : [
                 {
@@ -219,7 +253,7 @@ if(!db) return res.status(500).json('Failed to store chat history');
 } catch (error) {
         console.log(error, 'inside catch')
         console.log(error?.message, 'inside catch main controller')
-        return res.status(400).json(error)
+        return res.status(400).json('unknown error occoured ',error)
     }
 }, //integrate function end here
 
